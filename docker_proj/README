@@ -1,0 +1,21 @@
+I want to configure docker-server with LEMP stack
+
+Make a docker compose file which build and starts 3 containers: mysql, php-app and nginx.
+
+Mysql container run mysql service with table Table1 and two rows Name and Age. Also mysql need to have interface for accept sql queries from php-app container. php-app container runs php service as back-end and need to have interface for accept queries with two values(Name and Age) from nginx and make sql queries for mysql container. nginx container runs nginx service and show site with form for type two values(Name and Age) and button Send. So nginx service need show site with form for user and able to send his form to php-app to make and SQL query which add a new row in mysql table Table1
+
+
+Build and run
+docker compose up --build -d
+
+Open:
+
+http://localhost
+
+Fill in the form and click Send. The PHP container will insert the submitted Name and Age into Table1 in the MySQL container.
+
+Verify data
+docker exec -it mysql mysql -uappuser -papppass appdb
+SELECT * FROM Table1;
+
+You should see the two initial rows plus any rows submitted through the web form.

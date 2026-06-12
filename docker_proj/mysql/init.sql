@@ -1,0 +1,12 @@
+USE appdb;
+
+CREATE TABLE IF NOT EXISTS Table1 (
+    id INT AUTO_INCREMENT PRIMARY KEY,
+    Name VARCHAR(255) NOT NULL,
+    Age INT NOT NULL
+);
+
+INSERT INTO Table1 (Name, Age)
+VALUES
+('John', 25),
+('Alice', 30);
